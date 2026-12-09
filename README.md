@@ -4,7 +4,6 @@ A hybrid identity and access management implementation that connects an on-premi
 
 > **Project status:** Completed  
 > **Scope:** Active Directory, Microsoft Entra ID, SAML 2.0, SCIM, AWS IAM Identity Center, AWS permission sets, and customer-managed IAM policies.  
-> **Out of scope:** GitHub Actions/workload identity federation and Terraform. These are intentionally reserved for a separate project.
 
 ---
 
@@ -409,7 +408,7 @@ Permitted AWS actions on defined resources
 
 | Policy document | Intended access area |
 |---|---|
-| `AccountsEmployeeGroupPolicy.json` | Employee-related access |
+| `AccountsEmployeeGroupPolicy.json` | AccountsEmployee-baseline access |
 | `AccountsPayrollGroupPolicy.json` | Payroll-related access |
 | `AccountsExpenditureGroupPolicy.json` | Expenditure-related access |
 | `AccountsRevenueGroupPolicy.json` | Revenue-related access |
@@ -491,10 +490,6 @@ Troubleshooting records are maintained separately in `docs/troubleshooting.md`.
 Issues documented during the implementation include:
 
 - Cloud Sync agent and gMSA setup problems.
-- Users not being provisioned from Entra ID to AWS IAM Identity Center.
-- SCIM validation errors caused by attribute mapping or multi-valued attribute handling.
-- SAML sign-in errors caused by missing enterprise application assignment.
-- Nested group membership not synchronizing as expected.
 - AD-synchronized groups not being provisioned to AWS.
 - S3 `AccessDenied` errors caused by resource ARN and prefix mismatches.
 
@@ -531,7 +526,7 @@ The following values must be replaced when reproducing the project:
 - SCIM endpoint and access token.
 - IAM policy names and resource ARNs.
 
-### However, sensitive attributes like ARNs were not redacted as this is just a lab that will be taken down after.
+However, sensitive attributes like ARNs were not redacted as this is just a lab environment that will be taken down after.
 
 ## 13. Evidence and Screenshots
 
@@ -580,7 +575,7 @@ To reproduce the implementation in another environment:
 11. Validate both permitted and denied access to the target AWS resources.
 12. Capture evidence and document any environment-specific changes.
 
-The detailed configuration notes are in [`docs/Implementation.md`](docs/Implementation.md). Troubleshooting records are in [`docs/troubleshooting.md`](docs/troubleshooting.md), and the security review is in [`docs/Security%20documentation.md`](docs/Security%20documentation.md).
+The detailed configuration notes are in [`docs/Implementation.md`](docs/Implementation.md). Troubleshooting records are in [`docs/troubleshooting.md`](docs/troubleshooting.md), and the security review is in [`docs/security_documentation.md`](docs/security_documentation.md).
 
 
 ## 15. Author
@@ -592,5 +587,5 @@ The detailed configuration notes are in [`docs/Implementation.md`](docs/Implemen
 
 ---
 
-*This repository documents a hands-on hybrid identity implementation. Environment-specific settings, policy contents, and screenshots should be reviewed before reusing the configuration in another environment.*
-*This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This repository documents a hands-on hybrid identity implementation. Environment-specific settings, policy contents, and screenshots should be reviewed before reusing the configuration in another environment.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

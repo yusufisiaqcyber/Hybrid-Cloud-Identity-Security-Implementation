@@ -1,4 +1,4 @@
-## Hybrid Cloud Identity ##
+## Step by step implementation ##
 
 In AD, Create OUs, users and groups
 
@@ -93,6 +93,5 @@ In IAM console, navigate to policies and create a policy.
 Back in IAM Identity Centre, click the custom permission you created -> Customer managed Policy -> Attach policy and search for the policy you created 
 in IAM console. 
 Click AWs Accounts -> select account to assign user/group -> select user/group -> Assign the permission set and create. Test the assigned users.
-## A user will need to assime the role which is equivalent of PermissionSet, If you want a user to have multiple permission while signed in as a 
-particular role, you can attach many policies to a single permissionset. 
+A user will need to assume the role which is equivalent of PermissionSet, If you want a user to have multiple permission while signed in as a particular role, you can attach many policies to a single permissionset. 
 

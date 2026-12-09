@@ -10,7 +10,7 @@ The primary security objective is to maintain:
 - **Microsoft Entra ID** as the synchronization and federation intermediary.
 - **AWS IAM Identity Center** as the destination for centrally provisioned identities and AWS access assignments.
 
-Group provisioning is controlled through an explicit `AWS-SCIM` marker in the AD group `description` attribute. This identifies groups approved for AWS provisioning without requiring changes to existing organizational group names or structures.
+Group provisioning is controlled through an explicit marker in the AD group `grouptype` attribute. This identifies groups approved for AWS provisioning without requiring changes to existing organizational group names or structures.
 
 ---
 
@@ -47,8 +47,8 @@ Group provisioning is controlled through an explicit `AWS-SCIM` marker in the AD
 
 | Threat | Mitigation |
 |---|---|
-| Unauthorized group provisioning | Use attribute-based group scoping through the AD group `description` attribute. Only groups explicitly marked `AWS-SCIM` are eligible for the intended AWS provisioning scope. |
-| Unauthorized modification of provisioning scope | Restrict permissions to modify AD security groups and their attributes to authorized administrators. Changes to the `AWS-SCIM` marker must follow administrative approval procedures. |
+| Unauthorized group provisioning | Use attribute-based group scoping through the AD group `securityEnabled` attribute. Only groups whose securityEnabled equals `True` are eligible for the intended AWS provisioning scope. |
+| Unauthorized modification of provisioning scope | Restrict permissions to modify AD security groups and their attributes to authorized administrators. |
 | Privilege escalation through group membership manipulation | Restrict membership management of privileged AD groups to authorized personnel. Review membership changes and verify that AWS permission sets reflect approved business responsibilities. |
 | Exposure of unnecessary directory information | Use provisioning filters to limit the groups and users synchronized to AWS IAM Identity Center. Exclude unrelated infrastructure and administrative groups. |
 | Identity and group synchronization failure | Monitor Entra provisioning logs and AWS IAM Identity Center for synchronization failures, unexpected deletions, and membership inconsistencies. |
@@ -73,7 +73,7 @@ Group provisioning is controlled through an explicit `AWS-SCIM` marker in the AD
 
 ### 6.1 Identity and Group Authority
 
-Active Directory is the authoritative source for workforce identities and group memberships. Microsoft Entra Connect synchronizes the relevant directory objects to Entra ID. The `AWS-SCIM` description marker identifies the AD groups intended for provisioning to AWS.
+Active Directory is the authoritative source for workforce identities and group memberships. Microsoft Entra Connect synchronizes the relevant directory objects to Entra ID. The `securityEnabled` attribute identifies the AD groups intended for provisioning to AWS.
 
 ### 6.2 Federation and AWS Access
 
@@ -101,7 +101,7 @@ The following activities should be part of ongoing administration:
 
 1. Review Entra ID provisioning logs for failed, skipped, or unexpected provisioning operations.
 2. Reconcile Entra ID assignments, AWS IAM Identity Center users, group memberships, and permission-set assignments on a defined schedule.
-3. Review membership changes to privileged AD groups and groups marked `AWS-SCIM`.
+3. Review membership changes to privileged AD groups and groups attributes marked `securityEnabled` equals `True` .
 4. Protect and rotate the SCIM bearer token; never include it in source control or project documentation.
 5. Review Entra ID privileged role assignments and enforce MFA for administrators and users.
 6. Validate joiner, mover, and leaver changes across AD, Entra ID, and AWS.
@@ -129,7 +129,7 @@ These constraints should be treated as documented operational considerations, no
 
 Retain evidence that demonstrates the controls are configured and operating as intended. Useful evidence includes:
 
-- AD group properties showing the `AWS-SCIM` marker.
+- AD group attributes showing `grouptype` is `securityEnabled`.
 - Entra ID group properties showing that the marker synchronized successfully.
 - Entra provisioning scope and attribute mapping configuration.
 - Entra provisioning logs showing successful and failed provisioning events.

@@ -102,9 +102,9 @@ The user accessed the AWS access portal URL, completed Entra ID authentication, 
 
 **Evidence to Retain**
 
-- Entra ID enterprise application assignment list screenshot.
-- Entra ID sign-in log filtered by user and application.
-- Successful AWS access portal sign-in screenshot.
+- Entra ID enterprise application assignment list screenshot. -> evidence
+- Entra ID sign-in log filtered by user and application. -> evidence
+- Successful AWS access portal sign-in screenshot. -> evidence
 
 ---
 
@@ -136,9 +136,9 @@ Confirmed in AWS IAM Identity Center that the user existed and that the synchron
 
 **Evidence to Retain**
 
-- Entra ID group member list showing the user's direct membership.
-- AWS IAM Identity Center user details showing group membership.
-- Entra ID provisioning log showing group synchronization records.
+- Entra ID group member list showing the user's direct membership. -> evidence
+- AWS IAM Identity Center user details showing group membership. -> evidence
+- Entra ID provisioning log showing group synchronization records. -> evidence
 
 **Implementation Note**
 
@@ -213,16 +213,16 @@ The project is reported as completed. Retain the corresponding end-to-end screen
 
 | Evidence ID | Description |
 |---|---|
-| EV-01 | Entra ID provisioning overview showing successful initial user synchronization. |
-| EV-02 | Entra ID group scoping filter showing the original `groupTypes EQUALS Security` configuration. |
-| EV-03 | Entra ID All Groups page showing existing AD-synchronized security groups and their organizational naming conventions. |
-| EV-04 | AWS IAM Identity Center user profile showing a successfully SCIM-created user with `Groups (0)`. |
-| EV-05 | AD group properties showing the `AWS-SCIM` description marker. |
-| EV-06 | Entra ID group properties confirming synchronization of the description attribute. |
-| EV-07 | Updated Entra ID group scoping filter using `description EQUALS AWS-SCIM`. |
-| EV-08 | AWS IAM Identity Center Groups page showing successfully provisioned groups. |
-| EV-09 | AWS IAM Identity Center user profile showing the expected group membership. |
-| EV-10 | Entra provisioning logs showing successful group and membership provisioning operations. |
+| EV-01 | Entra ID provisioning overview showing successful initial user synchronization. | evidence |
+| EV-02 | Entra ID group scoping filter showing the original `groupTypes EQUALS Security` configuration. | evidence |
+| EV-03 | Entra ID All Groups page showing existing AD-synchronized security groups and their organizational naming conventions. | evidence |
+| EV-04 | AWS IAM Identity Center user profile showing a successfully SCIM-created user with `Groups (0)`. | evidence |
+| EV-05 | AD group properties showing the `AWS-SCIM` description marker. | evidence |
+| EV-06 | Entra ID group properties confirming synchronization of the description attribute. | evidence |
+| EV-07 | Updated Entra ID group scoping filter using `description EQUALS AWS-SCIM`. | evidence |
+| EV-08 | AWS IAM Identity Center Groups page showing successfully provisioned groups. | evidence |
+| EV-09 | AWS IAM Identity Center user profile showing the expected group membership. | evidence |
+| EV-10 | Entra provisioning logs showing successful group and membership provisioning operations. | evidence |
 
 EV-01 to EV-04 document the initial state and troubleshooting. EV-05 to EV-10 document the remediation and final validation.
 
@@ -280,9 +280,9 @@ The user was assuming the `AccountsPayrollPermissionSet` role.
 
 **Evidence**
 
-- **S3 console upload logs:** Initial failed upload showing `Access denied` for the `payroll/` destination.
-- **IAM policy definition:** `AccountsPayrollGroupPolicy` policy version history showing the resource ARN corrected from `Payroll/*` to `payroll/*`.
-- **AWS CloudTrail:** `PutObject` event showing successful authorization for the assumed role `AWSReservedSSO_AccountsPayrollPermissionSet_*`.
+- **S3 console upload logs:** Initial failed upload showing `Access denied` for the `payroll/` destination.  | evidence
+- **IAM policy definition:** `AccountsPayrollGroupPolicy` policy version history showing the resource ARN corrected from `Payroll/*` to `payroll/*`. | evidence
+- **AWS CloudTrail:** `PutObject` event showing successful authorization for the assumed role `AWSReservedSSO_AccountsPayrollPermissionSet_*`. | evidence
 
 ---
 
