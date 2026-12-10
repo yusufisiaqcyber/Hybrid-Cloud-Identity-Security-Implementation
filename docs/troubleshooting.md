@@ -279,8 +279,8 @@ The user was assuming the `AccountsPayrollPermissionSet` role.
 **Evidence**
 
 - **S3 console upload logs:** Initial failed upload showing `Access denied` for the `payroll/` destination.  | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/Access%20denied%20firing.png)
-- **IAM policy definition:** `AccountsPayrollGroupPolicy` policy version history showing the resource ARN corrected from `Payroll/*` to `payroll/*`. | [evidence](https://github.com/yusufisiaqcyber/Enterprise-Identity-Management-Platform/blob/main/Screenshots/midpoint-inbound-mapping.png)
-- **AWS CloudTrail:** `PutObject` event showing successful authorization for the assumed role `AWSReservedSSO_AccountsPayrollPermissionSet_*`. | [evidence](https://github.com/yusufisiaqcyber/Enterprise-Identity-Management-Platform/blob/main/Screenshots/midpoint-inbound-mapping.png)
+- **IAM policy definition:** `AccountsPayrollGroupPolicy` policy version history showing the resource ARN corrected from `Payroll/*` to `payroll/*`. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/payroll%20policy.png)
+- **AWS CloudTrail:** `PutObject` event showing successful authorization for the assumed role `AWSReservedSSO_AccountsPayrollPermissionSet_*`. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/cloud%20trail%20assume%20role.png)
 
 ---
 
