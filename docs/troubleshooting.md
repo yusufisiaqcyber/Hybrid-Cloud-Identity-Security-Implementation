@@ -102,9 +102,9 @@ The user accessed the AWS access portal URL, completed Entra ID authentication, 
 
 **Evidence to Retain**
 
-- Entra ID enterprise application assignment list screenshot. -> evidence
-- Entra ID sign-in log filtered by user and application. -> evidence
-- Successful AWS access portal sign-in screenshot. -> evidence
+- Entra ID enterprise application assignment list screenshot. | evidence
+- Entra ID sign-in log filtered by user and application. | evidence
+- Successful AWS access portal sign-in screenshot. | evidence
 
 ---
 
@@ -136,9 +136,9 @@ Confirmed in AWS IAM Identity Center that the user existed and that the synchron
 
 **Evidence to Retain**
 
-- Entra ID group member list showing the user's direct membership. -> evidence
-- AWS IAM Identity Center user details showing group membership. -> evidence
-- Entra ID provisioning log showing group synchronization records. -> evidence
+- Entra ID group member list showing the user's direct membership. | evidence
+- AWS IAM Identity Center user details showing group membership. | evidence
+- Entra ID provisioning log showing group synchronization records. | evidence
 
 **Implementation Note**
 
@@ -211,20 +211,18 @@ The project is reported as completed. Retain the corresponding end-to-end screen
 
 **Evidence Register**
 
-| Evidence ID | Description |
-|---|---|
+| Evidence ID | Description | Evidence
+|---|---|---|
 | EV-01 | Entra ID provisioning overview showing successful initial user synchronization. | evidence |
 | EV-02 | Entra ID group scoping filter showing the original `groupTypes EQUALS Security` configuration. | evidence |
 | EV-03 | Entra ID All Groups page showing existing AD-synchronized security groups and their organizational naming conventions. | evidence |
 | EV-04 | AWS IAM Identity Center user profile showing a successfully SCIM-created user with `Groups (0)`. | evidence |
-| EV-05 | AD group properties showing the `AWS-SCIM` description marker. | evidence |
-| EV-06 | Entra ID group properties confirming synchronization of the description attribute. | evidence |
-| EV-07 | Updated Entra ID group scoping filter using `description EQUALS AWS-SCIM`. | evidence |
-| EV-08 | AWS IAM Identity Center Groups page showing successfully provisioned groups. | evidence |
-| EV-09 | AWS IAM Identity Center user profile showing the expected group membership. | evidence |
-| EV-10 | Entra provisioning logs showing successful group and membership provisioning operations. | evidence |
+| EV-05 | Entra ID group properties confirming synchronization of the group attribute. | evidence |
+| EV-06 | AWS IAM Identity Center Groups page showing successfully provisioned groups. | evidence |
+| EV-07 | AWS IAM Identity Center user profile showing the expected group membership. | evidence |
+| EV-8 | Entra provisioning logs showing successful group and membership provisioning operations. | evidence |
 
-EV-01 to EV-04 document the initial state and troubleshooting. EV-05 to EV-10 document the remediation and final validation.
+EV-01 to EV-04 document the initial state and troubleshooting. EV-05 to EV-8 document the remediation and final validation.
 
 ---
 
