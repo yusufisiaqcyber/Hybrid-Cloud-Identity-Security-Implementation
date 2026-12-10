@@ -136,9 +136,9 @@ Confirmed in AWS IAM Identity Center that the user existed and that the synchron
 
 **Evidence to Retain**
 
-- Entra ID group member list showing the user's direct membership. | evidence
-- AWS IAM Identity Center user details showing group membership. | evidence
-- Entra ID provisioning log showing group synchronization records. | evidence
+- Entra ID group member list showing the user's direct membership. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/Entra%20ID%20group%20member%20list%20showing%20the%20user's%20direct%20membership.png)
+- AWS IAM Identity Center user details showing group membership. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/AWS%20IAM%20Identity%20Center%20user%20details%20showing%20group%20membership.png)
+- Entra ID provisioning log showing group synchronization records. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/Entra%20ID%20provisioning%20log%20showing%20group%20synchronization%20records.png)
 
 **Implementation Note**
 
@@ -213,14 +213,14 @@ The project is reported as completed. Retain the corresponding end-to-end screen
 
 | Evidence ID | Description | Evidence
 |---|---|---|
-| EV-01 | Entra ID provisioning overview showing successful initial user synchronization. | evidence |
-| EV-02 | Entra ID group scoping filter showing the original `groupTypes EQUALS Security` configuration. | evidence |
-| EV-03 | Entra ID All Groups page showing existing AD-synchronized security groups and their organizational naming conventions. | evidence |
-| EV-04 | AWS IAM Identity Center user profile showing a successfully SCIM-created user with `Groups (0)`. | evidence |
-| EV-05 | Entra ID group properties confirming synchronization of the group attribute. | evidence |
-| EV-06 | AWS IAM Identity Center Groups page showing successfully provisioned groups. | evidence |
-| EV-07 | AWS IAM Identity Center user profile showing the expected group membership. | evidence |
-| EV-8 | Entra provisioning logs showing successful group and membership provisioning operations. | evidence |
+| EV-01 | Entra ID provisioning overview showing successful initial user synchronization. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/Entra%20ID%20provisioning%20overview%20showing%20successful%20initial%20user%20synchronization..png) |
+| EV-02 | Entra ID group scoping filter showing the original `groupTypes EQUALS Security` configuration. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/Entra%20ID%20group%20scoping%20filter%20showing%20the%20original%20groupTypes%20EQUALS%20Security%20configuration.png) |
+| EV-03 | Entra ID All Groups page showing existing AD-synchronized security groups and their organizational naming conventions. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/Entra%20ID%20All%20Groups%20page%20showing%20existing%20AD-synchronized%20security%20groups%20and%20their%20organizational%20naming%20conventions.png) |
+| EV-04 | AWS IAM Identity Center user profile showing a successfully SCIM-created user with `Groups (0)`. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/AWS%20IAM%20Identity%20Center%20user%20profile%20showing%20a%20successfully%20SCIM-created%20user%20with%20Groups%20(0).png) |
+| EV-05 | Entra ID group properties confirming synchronization of the group attribute. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/Entra%20ID%20group%20properties%20confirming%20synchronization%20of%20the%20group%20attribute.png) |
+| EV-06 | AWS IAM Identity Center Groups page showing successfully provisioned groups. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/AWS%20IAM%20Identity%20Center%20Groups%20page%20showing%20successfully%20provisioned%20groups.png) |
+| EV-07 | AWS IAM Identity Center user profile showing the expected group membership. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/AWS%20IAM%20Identity%20Center%20user%20profile%20showing%20the%20expected%20group%20membership.png) |
+| EV-8 | Entra provisioning logs showing successful group and membership provisioning operations. | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/Entra%20provisioning%20logs%20showing%20successful%20group%20and%20membership%20provisioning%20operations.png) |
 
 EV-01 to EV-04 document the initial state and troubleshooting. EV-05 to EV-8 document the remediation and final validation.
 
@@ -278,9 +278,9 @@ The user was assuming the `AccountsPayrollPermissionSet` role.
 
 **Evidence**
 
-- **S3 console upload logs:** Initial failed upload showing `Access denied` for the `payroll/` destination.  | evidence
-- **IAM policy definition:** `AccountsPayrollGroupPolicy` policy version history showing the resource ARN corrected from `Payroll/*` to `payroll/*`. | evidence
-- **AWS CloudTrail:** `PutObject` event showing successful authorization for the assumed role `AWSReservedSSO_AccountsPayrollPermissionSet_*`. | evidence
+- **S3 console upload logs:** Initial failed upload showing `Access denied` for the `payroll/` destination.  | [evidence](https://github.com/yusufisiaqcyber/Hybrid-Cloud-Identity-Security-Implementation/blob/main/screnshoots/Access%20denied%20firing.png)
+- **IAM policy definition:** `AccountsPayrollGroupPolicy` policy version history showing the resource ARN corrected from `Payroll/*` to `payroll/*`. | [evidence](https://github.com/yusufisiaqcyber/Enterprise-Identity-Management-Platform/blob/main/Screenshots/midpoint-inbound-mapping.png)
+- **AWS CloudTrail:** `PutObject` event showing successful authorization for the assumed role `AWSReservedSSO_AccountsPayrollPermissionSet_*`. | [evidence](https://github.com/yusufisiaqcyber/Enterprise-Identity-Management-Platform/blob/main/Screenshots/midpoint-inbound-mapping.png)
 
 ---
 
